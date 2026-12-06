@@ -6,9 +6,9 @@ Sentinel is a proprietary hosted forensic-accounting and company-analysis system
 
 ## Latest dated searchable projection - 14 November 2026
 
-The **Top 200 is not an on-demand search limit**. The published 14 November projection has **3,013 searchable identities**, with **2,740 score-detail identities** (2,738 convergently classified and 2 score-present but classification-unavailable), and **273 status-only identities**. The ranked proactive feed remains a separate view of up to 200 records. Any covered identity can be searched by an authorized subscriber; company-detail requests retain the existing plan allowance. There is no claim of complete NSE-listed issuer coverage or of unlimited request volume.
+The **Top 200 is not an on-demand search limit**. The published 14 November projection has **3,013 searchable identities**, with **2,740 score-detail identities** (2,738 classified and 2 classification-unavailable), and **273 status-only identities**. The ranked proactive feed remains a separate view of up to 200 records. Any covered identity can be searched by an authorized subscriber; company-detail requests retain the existing plan allowance. There is no claim of complete NSE-listed issuer coverage or of unlimited request volume.
 
-The public routes are `GET /api/v1/sentinel/search/universe?q=...` (ticker, company name or CIN) and `GET /api/v1/sentinel/company/{identifier}`, both requiring `X-API-Key`. A company outside the Top 200, or a status-only record, must not be interpreted as ROUTINE. A saved owner-key test for 157 Mainboard records does not establish valid subscriber-key production access, which remains unverified by the submitted evidence. At 07:39 IST on 14 November a **separate** Decision API readiness test returned HTTP 503; that result cannot be attributed to these lookup routes.
+The public routes are `GET /api/v1/sentinel/search/universe?q=...` (ticker, company name or CIN) and `GET /api/v1/sentinel/company/{identifier}`, both requiring `X-API-Key`. A company outside the Top 200, or a status-only record, must not be interpreted as ROUTINE. Successful production access with a valid subscriber key has not been publicly verified.
 
 The 13 November release data below is retained as dated historical evidence, not the current 14 November denominator.
 
@@ -43,7 +43,7 @@ The following examples demonstrate request construction only. They do not prove 
 ```sh
 # Set SENTINEL_API_KEY through your secret manager or session environment.
 curl --get 'https://aionanalytics.in/api/v1/sentinel/search/universe' \
-  --data-urlencode 'q=ASTRAL' \
+  --data-urlencode 'q=<ticker, company name or CIN>' \
   -H "X-API-Key: ${SENTINEL_API_KEY}"
 ```
 
@@ -61,11 +61,10 @@ The 13 November release report records:
 
 - Exhaustive local API checks for 2,856 tickers and 2,856 exact company names
 - A broad search yielding 2,490 matches
-- An isolated browser search for ASTRAL with a displayed result
 - HTTP 401 from the public routes when no API key was supplied
 - Live Sentinel model page and sitemap HTTP 200, with deployment smoke checks 6/6 and focused deployment tests 20/20
 
-**Important:** The release did not include a successful live lookup with a valid subscriber key. These checks demonstrate local coverage, an isolated user interface search, and negative authentication behavior; they do **not** yet confirm successful positive authenticated production access.
+**Important:** The release did not include a successful live lookup with a valid subscriber key. These checks demonstrate local coverage and negative authentication behavior; they do **not** yet confirm successful positive authenticated production access.
 
 ## Scope and responsible use
 
