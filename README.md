@@ -8,32 +8,37 @@ The product is designed to support qualified human research. It does **not** est
 
 > **Product boundary:** This is public capability documentation, not a repository of executable Sentinel code or model weights. Features below have different levels of input coverage, computation, reporting and client delivery. An internal result should not be assumed to exist in every client-facing response.
 
-## Updated institutional search coverage - 14 November 2026
+## Daily coverage and publication scope
 
-**There is no 200-company limit on on-demand subscriber search.** Eligible institutions can search every identity in the current published searchable projection. The up-to-200 proactive radar is a separate ranked monitoring feed; it does not determine which companies can be searched. Search results have no result-count cap, while individual company-detail requests remain subject to existing plan allowances and publication rules.
+**There is no 200-company limit on on-demand subscriber search.** Eligible institutions can search every identity in the current daily searchable projection. The up-to-200 proactive radar is a separate ranked monitoring feed; it does not determine which companies can be searched.
 
-| 14 November 2026 published snapshot | Count | Meaning |
-| --- | ---: | --- |
-| Searchable identities | 3,013 | The dated covered projection, not all NSE-listed issuers |
-| With model-score detail | 2,740 | 2,738 classified; 2 classification-unavailable |
-| Status-only identities | 273 | Identity or publication status, with no model-score detail |
-| Proactive radar | Up to 200 | Separate ranked monitoring feed, not a search cap |
+| Daily publication stage | Current scope | Contract |
+| --- | --- | --- |
+| Model scoring output | Covered records in the current daily output | The record count is specific to each dated run and is not a fixed universe size or a claim to cover every NSE listing. |
+| Subscriber proactive feed | Up to 200 ranked records | The daily Top 200 monitoring feed is separate from on-demand search. |
+| Subscriber on-demand search | All identities in the current daily searchable projection | Search has no result cap. Publication rules may return status-only records without score detail; company-detail requests follow the plan allowance. |
+| Public demo decision snapshot | Current separate demo snapshot | A different decision-output contract from the model-score output and subscriber feed. |
 
-For institutional risk managers, investment bankers and research teams, this means a company outside the Top 200 can still be queried if it is within the dated searchable projection. Being outside that feed, unscored, or status-only does not imply ROUTINE or an all-clear. Counts can change with each published snapshot.
+Each daily output has its own scope and denominator. Each daily snapshot counts its searchable company identities, those with model-score detail and a rule classification, and those that return identity or publication status only. The covered-company total is recalculated with each published snapshot and can change as companies list or delist, identities are resolved, source coverage changes and publication eligibility is applied. No figure here should be read as a permanent NSE universe size.
 
-The public gateway routes remain `GET /api/v1/sentinel/search/universe?q=...` (ticker, name or CIN) and `GET /api/v1/sentinel/company/{identifier}`, using `X-API-Key`. No equivalent public `/v1/...` aliases exist. Positive production access using a valid subscriber key has not been publicly verified.
+A company outside the Top 200 feed is not thereby classified ROUTINE or cleared. Some covered identities, mostly SME listings, do not yet have financial records for every year; a record without current score detail is unscored or status-only, never ROUTINE by absence alone.
 
-This 14 November coverage is the newer dated snapshot, not a rewrite of the historical 13 November 2,856-identity record. Source periods and identity coverage vary. See [the current model page](https://aionanalytics.in/models/sentinel) and [the public API contract](docs/SENTINEL_UNIVERSE_SEARCH.md).
+**Daily refresh:** the output date is not the fetch date of every underlying filing; filing periods and source-fetch dates vary by company and field. A quarterly result that is not yet due is not an adverse signal solely because it has not been filed.
+
+**Model percentile basis:** the model scores a separately versioned input snapshot. Its date differs from the daily output date and from each filing period. Percentiles depend on the input population, so values from different input versions are not directly comparable without population context.
+
+The public gateway routes are `GET /api/v1/sentinel/search/universe?q=...` (ticker, name or CIN) and `GET /api/v1/sentinel/company/{identifier}`, using `X-API-Key`. See [the current model page](https://aionanalytics.in/models/sentinel) and [the public API contract](docs/SENTINEL_UNIVERSE_SEARCH.md).
 
 ## What Sentinel actually prepares
 
-The following analytical work is described as of **3 November 2026**. It is not a statement that every calculation is complete, current, or exposed in the standard public demo.
+The following describes the analytical work. It is not a statement that every calculation is complete, current, or exposed in the standard public demo.
 
 | Layer | Existing analytical work | What an analyst can examine | Important boundary |
 | --- | --- | --- | --- |
 | Financial records | Retains annual accounts, borrowing and interest fields, tax, working capital, cash-flow information, reporting basis and source context | Reported performance and balance-sheet history, with visible data gaps | Available fields and financial years vary by company |
 | Cash reconstruction | Reconstructs annual cash movement from available financial-statement information and compares it with disclosed balances | Cash-versus-earnings differences and reconciliation questions | Statement-based analysis, **not** a bank transaction ledger; cumulative-history coverage is incomplete |
 | Earnings and accounting quality | Computes accrual measures, profit/cash comparisons, working-capital measures and selected earnings-quality indicators | Questions about earnings sustainability, collections, inventory and non-cash items | Ratios may be unavailable, stale or affected by reporting definitions |
+| Forensic liquidity screens | Balance-sheet screens for short-term liquidity strain, for supplier payments stretching as working capital turns negative, and for capital spending that revenue has not yet matched | Selected screen outcomes; delivered in the institutional workspace only | Uses the newest fiscal year with every required input; banks, NBFCs and insurers are not applicable. A fired screen is a prompt for review; a screen without its inputs reads Not Evaluated, which is not a clean result. Thresholds are not published. |
 | Ownership and governance | Evaluates available promoter holdings and changes, pledge evidence and related governance context | Changes in control, encumbrance and financing exposure requiring explanation | A pledge, holding change or missing field does not imply wrongdoing |
 | Related parties and subsidiaries | Retains group, counterparty, related-party and subsidiary records for checks | Connections relevant to the reporting perimeter and transaction review | A disclosed relationship is not inherently improper |
 | Director relationships | Connects available active-director and related-party transaction evidence | Potential interlocks requiring source-document review | Shared names or positions alone do not establish collusion |
@@ -41,43 +46,6 @@ The following analytical work is described as of **3 November 2026**. It is not 
 | Prepared reports and history | Generates dated company reports, review reasons, classifications, flag history and change records | A repeatable review file rather than only a rank | The standard report does not expose every intermediate calculation |
 
 These layers are related but distinct. **Retaining data**, **computing an indicator**, **triggering a review flag**, and **delivering a field to an external client** are four different states. This README does not collapse them into one capability claim.
-
-## Dated implementation evidence
-
-The numbers below describe specific **3 November 2026** local outputs, not a current service-level guarantee or a prospective validation study.
-
-| Observed result | Scope and interpretation |
-| --- | --- |
-| **1,698 populated annual cash-reconciliation values** across **1,582 companies** | Company-year observations across multiple financial years, concentrated in FY2024. This is **not** 1,582 fresh FY2026 reconciliations. |
-| **130 company reports generated in text and PDF** | Prepared reports with financial facts, triggered reasons and context. Text and PDF are two formats of the report, not 260 different companies. |
-| Annual cash-reconstruction computation exists | The inspected standard report can explain a triggered cash concern but does **not** contain a complete annual cash-reconstruction table. |
-
-The public demo showed **3,008 listed-company entries** and a **4 November 2026** snapshot in an anonymous readback on **7 November 2026**. That is a separate, dated presentation view; it should not be treated as the population of every internal table or compared directly with differently filtered radar totals. Always check the dates and coverage displayed in the current product interface.
-
-### Separate 8 November 2026 output layers
-
-The **8 November 2026 daily scoring output** contained **2,856 company scoring rows** within Sentinel's covered NSE-listed-company pipeline universe, not necessarily every NSE-listed issuer. The **subscriber-facing dashboard feed** publishes **up to 200 ranked records**. These are different publication layers, not subscriber counts, independent populations, or evidence that all computed fields reach clients. The separately dated **3,008-entry public-demo snapshot** is not the same as the 8 November scoring run.
-
-[Read the dated public-safe coverage receipt](https://aionanalytics.in/data/sentinel-coverage/2026-11-08.json). The covered-universe pipeline runs daily, but financial-statement periods and source-fetch dates vary. A quarterly filing not yet due is not by itself an adverse signal.
-
-**Coverage is not correctness.** Populated fields can refer to older periods, and some constructed checks lack the historical inputs needed for a usable result. Missing, not scored, zero and no flag are not interchangeable.
-
-
-### Historical 13 November 2026 full-universe on-demand search
-
-Sentinel's authenticated search now addresses the **2,856 searchable company identities** in the covered 13 November 2026 output. **2,583 identities** have company score details available, while **273** return identity/publication status only under the existing rules. These are not 2,856 identical full-detail reports, and "full universe" refers to this dated covered population, not all NSE-listed issuers.
-
-The on-demand lookup is **separate from the daily Top 200 radar**. A company outside the Top 200 is not thereby classified as ROUTINE or cleared of possible concerns. Status-only, unscored, missing and no adverse flag remain distinct outcomes. Search has no result-count cap, but normal plan allowances and authorization still govern access to company details.
-
-**Authenticated public API paths:**
-
-- `GET /api/v1/sentinel/search/universe?q=...` searches the covered identity universe.
-- `GET /api/v1/sentinel/company/{identifier}` requests the available company detail or identity/publication status for an identifier.
-- Both require the `X-API-Key` request header. The public gateway does **not** expose equivalent `/v1/...` aliases.
-
-**Validation boundary:** The 13 November release report records exhaustive local API checks for 2,856 tickers and 2,856 exact company names, with a broad query returning 2,490 matches. Requests without a key returned HTTP 401. **A successful authenticated production lookup using a valid subscriber key was not tested**, so positive authenticated production access remains unconfirmed by that release's evidence. Do not equate route publication or HTTP 401 with proof of successful subscriber access.
-
-[Read the public route and access reference](docs/SENTINEL_UNIVERSE_SEARCH.md). These capabilities are distinct from the older 8 November scoring and publication snapshots above.
 
 ## What questions can this help an analyst investigate?
 
@@ -147,10 +115,11 @@ Do not publish a ranked company list as a finding of misconduct. A qualified rev
 - [Sentinel product page](https://aionanalytics.in/models/sentinel): public product description and limitations.
 - [Public Sentinel demonstration](https://aionanalytics.in/demo/sentinel): limited access and examples; check the page for the currently displayed snapshot, masking and eligibility.
 - [AION API catalogue](https://aionanalytics.in/apis): current access status. Programmatic use requires appropriate credentials and entitlement.
-- [Sentinel authenticated full-universe lookup reference](docs/SENTINEL_UNIVERSE_SEARCH.md): coverage, public gateway paths, `X-API-Key` and validation limits.
+- [Sentinel authenticated lookup reference](docs/SENTINEL_UNIVERSE_SEARCH.md): coverage, public gateway paths and `X-API-Key`.
+- [Sentinel Honest Miss Register](https://aionanalytics.in/sentinel-honest-misses.html): Sentinel publishes its misses as well as its flags.
 - [Institutional contact](https://aionanalytics.in/contact): request a discussion about a defined evaluation universe, output contract, source periods and human-review criteria.
 
-The public Sentinel universe and company-detail routes use `X-API-Key`; a request without a key returned HTTP 401 in the reported release checks. However, the 13 November release did not confirm a successful live lookup using a valid subscriber key. Route visibility is not proof of positive authenticated production access. Public documentation does not grant access to model inference, private datasets or third-party systems.
+The Sentinel lookup and score routes require an `X-API-Key`; a request without a key is refused. Public documentation does not grant access to model inference, private datasets or third-party systems.
 
 The [Hugging Face Sentinel card](https://huggingface.co/aion-analytics-india/aion-sentinel) is a discovery and documentation surface; Hugging Face does not host Sentinel model weights or inference for AION.
 
@@ -172,4 +141,4 @@ This repository has no open-source licence. Its documentation is published for r
 - [LinkedIn](https://www.linkedin.com/company/aion-analytics-india/) | [X](https://x.com/Aion_analytics_) | [YouTube](https://www.youtube.com/@aionanalytics)
 - [Telegram](https://t.me/+VXWCiDgZjBI3ZjA1) | [Discord](https://discord.gg/Dk9Pjc9cVa) | [PyPI publisher](https://pypi.org/user/aion-analytics/)
 
-**Status of this documentation:** Supported functions and counts refer to the dated evidence above, not a warranty that every output is current or available on every access tier.
+**Status of this documentation:** Synchronized with the [Sentinel model page](https://aionanalytics.in/models/sentinel) on 6 December 2026. It is not a warranty that every output is current or available on every access tier; the model page governs.

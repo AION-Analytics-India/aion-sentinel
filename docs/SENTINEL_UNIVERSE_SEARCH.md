@@ -1,29 +1,14 @@
 # Sentinel full-universe search and company detail API
 
-Public product documentation. Scope: 13 November 2026 release report and 14 November 2026 published coverage.
+Public product documentation, synchronized with https://aionanalytics.in/models/sentinel on 6 December 2026.
 
-Sentinel is a proprietary hosted forensic-accounting and company-analysis system for qualified human review. This document describes public request routes and reported release verification, not private scoring methodology, model weights, or a guaranteed subscriber integration.
+Sentinel is a proprietary hosted forensic-accounting and company-analysis system for qualified human review. This document describes public request routes, not private scoring methodology, model weights, or a guaranteed subscriber integration.
 
-## Latest dated searchable projection - 14 November 2026
+## Daily searchable projection
 
-The **Top 200 is not an on-demand search limit**. The published 14 November projection has **3,013 searchable identities**, with **2,740 score-detail identities** (2,738 classified and 2 classification-unavailable), and **273 status-only identities**. The ranked proactive feed remains a separate view of up to 200 records. Any covered identity can be searched by an authorized subscriber; company-detail requests retain the existing plan allowance. There is no claim of complete NSE-listed issuer coverage or of unlimited request volume.
+The **Top 200 is not an on-demand search limit**. Each daily published snapshot counts its searchable company identities, those with model-score detail and a rule classification, and those that return identity or publication status only. The ranked proactive feed is a separate view of up to 200 records. Any covered identity can be searched by an authorized subscriber; company-detail requests follow the plan allowance. The covered total changes between daily runs as companies list or delist, identities are resolved, source coverage changes and publication eligibility is applied. There is no claim of complete NSE-listed issuer coverage or of unlimited request volume.
 
-The public routes are `GET /api/v1/sentinel/search/universe?q=...` (ticker, company name or CIN) and `GET /api/v1/sentinel/company/{identifier}`, both requiring `X-API-Key`. A company outside the Top 200, or a status-only record, must not be interpreted as ROUTINE. Successful production access with a valid subscriber key has not been publicly verified.
-
-The 13 November release data below is retained as dated historical evidence, not the current 14 November denominator.
-
-## Dated universe and response depth
-
-| 13 November 2026 output | Count | Meaning |
-| --- | ---: | --- |
-| Searchable identities | 2,856 | Covered company identities searchable on demand |
-| Identities with score details | 2,583 | Available company score details under existing access rules |
-| Status-only identities | 273 | Identity and publication status without score details |
-| Daily ranked radar | Up to 200 | Separate subscriber dashboard view, not the complete lookup universe |
-
-The 2,856 searchable identities are Sentinel's covered dated population, not a claim of all NSE-listed issuers. The November 8 scoring output and the older 3,008-entry public demo snapshot are separate dated views.
-
-Search has no arbitrary result-count cap. This does not mean unlimited request volume, unrestricted enumeration rights, or unlimited company-detail allowance. Company-detail requests retain the existing plan allowance.
+Search has no arbitrary result-count cap. This does not mean unlimited request volume, unrestricted enumeration rights, or unlimited company-detail allowance.
 
 Being outside the daily Top 200 does not mean ROUTINE. Status-only, missing information, unscored, no flagged concern, and cleared after independent human review are not interchangeable.
 
@@ -38,7 +23,7 @@ Both routes require an `X-API-Key` request header. The **public gateway does not
 
 ### Illustrative requests
 
-The following examples demonstrate request construction only. They do not prove a valid subscriber key was accepted in production. Keep your key outside source code and public logs.
+The following examples demonstrate request construction only. Keep your key outside source code and public logs.
 
 ```sh
 # Set SENTINEL_API_KEY through your secret manager or session environment.
@@ -53,18 +38,7 @@ curl 'https://aionanalytics.in/api/v1/sentinel/company/IDENTIFIER' \
   -H "X-API-Key: ${SENTINEL_API_KEY}"
 ```
 
-No response JSON shape, pagination scheme, rate-limit header, or status-code catalogue beyond the documented HTTP 401 check is asserted here. Confirm schemas and entitlements against the actual provisioned contract before integration.
-
-## Verification and what remains unproven
-
-The 13 November release report records:
-
-- Exhaustive local API checks for 2,856 tickers and 2,856 exact company names
-- A broad search yielding 2,490 matches
-- HTTP 401 from the public routes when no API key was supplied
-- Live Sentinel model page and sitemap HTTP 200, with deployment smoke checks 6/6 and focused deployment tests 20/20
-
-**Important:** The release did not include a successful live lookup with a valid subscriber key. These checks demonstrate local coverage and negative authentication behavior; they do **not** yet confirm successful positive authenticated production access.
+No response JSON shape, pagination scheme, rate-limit header, or status-code catalogue is asserted here; a request without a key is refused. Confirm schemas and entitlements against the actual provisioned contract before integration.
 
 ## Scope and responsible use
 
