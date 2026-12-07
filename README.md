@@ -1,5 +1,8 @@
 # AION Sentinel
 
+[![Product page](https://img.shields.io/badge/product%20page-aionanalytics.in-0b7285)](https://aionanalytics.in/models/sentinel)
+[![Free demo](https://img.shields.io/badge/free%20demo-name--masked-4c9)](https://aionanalytics.in/demo/sentinel)
+
 **Financial-statement preparation, corporate relationship analysis, and evidence-led review of listed Indian companies.**
 
 AION Sentinel is a proprietary, hosted corporate-analysis system. It does more than assign a screening tier: it prepares financial and relationship evidence, runs accounting and governance checks, and generates dated company-review outputs. Relative rankings help analysts decide what to examine next; they are not conclusions about misconduct.
