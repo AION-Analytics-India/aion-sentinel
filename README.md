@@ -134,7 +134,7 @@ Sentinel provides research information only. It is not a credit rating, audit op
 
 ## Licence
 
-This repository has no open-source licence. Its documentation is published for reading and reference. The hosted Sentinel service, its models, weights, scoring methodology and data are not licensed or distributed here.
+This repository is under the [AION Proprietary Licence](LICENSE). You may read it, link to it and quote short passages with a citation. A commercial licence is required for any other use: contact@aionanalytics.in. The hosted Sentinel service, its models, weights, scoring methodology and data are not licensed or distributed here.
 
 ## Canonical links
 
